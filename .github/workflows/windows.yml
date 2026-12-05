@@ -48,6 +48,9 @@ jobs:
           # fetch above — TERRACLIP_FFMPEG is the resolution order's first
           # stop, so the render smoke test runs against the real fetched exe.
           Add-Content $env:GITHUB_ENV "TERRACLIP_FFMPEG=$env:TERRACLIP_HOME\bin\ffmpeg.exe"
+          # tests/test_vision.py builds its fixtures by calling bare `ffmpeg`, which
+          # windows-latest does not have on PATH. Put the fetched exe there too.
+          Add-Content $env:GITHUB_PATH "$env:TERRACLIP_HOME\bin"
 
       - name: Pipeline test suite on Windows
         working-directory: pipeline
